@@ -1,6 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
+
+const email = "tiago.engsoft@outlook.com";
+const githubUrl = "https://github.com/TiagoFrontEnd-Dev?tab=repositories";
+const linkedinUrl = "#";
 
 const skills = [
   "HTML5",
@@ -43,6 +48,12 @@ const fadeUp = {
 };
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
   return (
     <main className="min-h-screen overflow-hidden text-white">
       <div className="fixed inset-0 -z-10 bg-[#050816]">
@@ -55,7 +66,11 @@ export default function Home() {
 
       <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#050816]/75 backdrop-blur-2xl">
         <div className="container-width flex h-20 items-center justify-between">
-          <a href="#home" className="flex items-center gap-3 text-2xl font-black">
+          <a
+            href="#home"
+            onClick={closeMenu}
+            className="flex items-center gap-3 text-2xl font-black"
+          >
             <span className="rounded-2xl bg-purple-600 px-3 py-2 text-sm shadow-lg shadow-purple-600/30">
               {"</>"}
             </span>
@@ -86,10 +101,55 @@ export default function Home() {
           >
             Vamos conversar
           </a>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl md:hidden"
+            aria-label="Abrir menu"
+          >
+            {menuOpen ? "×" : "☰"}
+          </button>
         </div>
+
+        {menuOpen && (
+          <motion.nav
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="border-t border-white/10 bg-[#050816]/95 px-6 py-6 backdrop-blur-2xl md:hidden"
+          >
+            <div className="flex flex-col gap-5 text-lg font-bold text-white/80">
+              <a onClick={closeMenu} href="#home">
+                Início
+              </a>
+              <a onClick={closeMenu} href="#sobre">
+                Sobre
+              </a>
+              <a onClick={closeMenu} href="#habilidades">
+                Habilidades
+              </a>
+              <a onClick={closeMenu} href="#projetos">
+                Projetos
+              </a>
+              <a onClick={closeMenu} href="#contato">
+                Contato
+              </a>
+              <a
+                onClick={closeMenu}
+                href={`mailto:${email}`}
+                className="rounded-2xl bg-purple-600 px-5 py-4 text-center text-white"
+              >
+                Enviar email
+              </a>
+            </div>
+          </motion.nav>
+        )}
       </header>
 
-      <section id="home" className="container-width flex min-h-screen items-center pt-28">
+      <section
+        id="home"
+        className="container-width flex min-h-screen items-center pt-28"
+      >
         <div className="grid w-full items-center gap-16 lg:grid-cols-2">
           <motion.div
             variants={fadeUp}
@@ -124,7 +184,7 @@ export default function Home() {
               </a>
 
               <a
-                href="#contato"
+                href={`mailto:${email}`}
                 className="rounded-2xl border border-white/10 bg-white/5 px-8 py-4 font-bold transition hover:scale-105 hover:bg-white/10"
               >
                 Entrar em contato
@@ -132,9 +192,25 @@ export default function Home() {
             </div>
 
             <div className="mt-10 flex gap-5 text-3xl">
-              <span className="transition hover:-translate-y-1">🐙</span>
-              <span className="transition hover:-translate-y-1">💼</span>
-              <span className="transition hover:-translate-y-1">💬</span>
+              <a
+                href={githubUrl}
+                target="_blank"
+                className="transition hover:-translate-y-1"
+              >
+                🐙
+              </a>
+              <a
+                href={linkedinUrl}
+                className="transition hover:-translate-y-1"
+              >
+                💼
+              </a>
+              <a
+                href={`mailto:${email}`}
+                className="transition hover:-translate-y-1"
+              >
+                💬
+              </a>
             </div>
           </motion.div>
 
@@ -236,14 +312,14 @@ export default function Home() {
             </h2>
 
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/65">
-              Sou um desenvolvedor front-end em início de carreira apaixonado por
-              transformar ideias em interfaces modernas, funcionais e experiências
-              digitais incríveis.
+              Sou um desenvolvedor front-end em início de carreira apaixonado
+              por transformar ideias em interfaces modernas, funcionais e
+              experiências digitais incríveis.
             </p>
 
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/65">
-              Tenho experiência prática criando projetos reais com React, Next.js,
-              TailwindCSS e deploy profissional na Vercel.
+              Tenho experiência prática criando projetos reais com React,
+              Next.js, TailwindCSS e deploy profissional na Vercel.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
@@ -362,7 +438,8 @@ export default function Home() {
                   </a>
 
                   <a
-                    href="#"
+                    href={githubUrl}
+                    target="_blank"
                     className="rounded-2xl border border-white/10 bg-white/5 px-6 py-3 font-bold transition hover:bg-white/10"
                   >
                     GitHub
@@ -400,33 +477,36 @@ export default function Home() {
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             <motion.a
-              href="mailto:seuemail@gmail.com"
+              href={`mailto:${email}`}
               whileHover={{ y: -8, scale: 1.03 }}
               className="rounded-[28px] border border-white/10 bg-white/5 p-7 text-center transition hover:border-purple-500/40"
             >
               <div className="text-4xl">📧</div>
               <h3 className="mt-5 text-xl font-black">Email</h3>
-              <p className="mt-3 text-white/60">seuemail@gmail.com</p>
+              <p className="mt-3 text-white/60">{email}</p>
             </motion.a>
 
             <motion.a
-              href="#"
+              href={linkedinUrl}
               whileHover={{ y: -8, scale: 1.03 }}
               className="rounded-[28px] border border-white/10 bg-white/5 p-7 text-center transition hover:border-purple-500/40"
             >
               <div className="text-4xl">💼</div>
               <h3 className="mt-5 text-xl font-black">LinkedIn</h3>
-              <p className="mt-3 text-white/60">linkedin.com/in/tiagooliveira</p>
+              <p className="mt-3 text-white/60">Em breve</p>
             </motion.a>
 
             <motion.a
-              href="#"
+              href={githubUrl}
+              target="_blank"
               whileHover={{ y: -8, scale: 1.03 }}
               className="rounded-[28px] border border-white/10 bg-white/5 p-7 text-center transition hover:border-purple-500/40"
             >
               <div className="text-4xl">🐙</div>
               <h3 className="mt-5 text-xl font-black">GitHub</h3>
-              <p className="mt-3 text-white/60">github.com/tiagooliveira-dev</p>
+              <p className="mt-3 text-white/60">
+                github.com/TiagoFrontEnd-Dev
+              </p>
             </motion.a>
           </div>
         </motion.div>
